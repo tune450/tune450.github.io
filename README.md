@@ -16,7 +16,7 @@ These screenshots were captured from the actual production build. (Dark mode was
 
 ## Features
 
-- Home page with avatar, short introduction and latest posts
+- Home page with avatar, short introduction, latest posts and an Education card for Shanghai Jiao Tong University
 - Blog with paginated post lists, article pages, tags and yearly archives
 - Reading experience: Markdown typography, syntax highlighting with a copy button, KaTeX math, table of contents and image zoom
 - Static full-text search with Pagefind, including tag filters
@@ -99,11 +99,13 @@ Two English sample posts are included: `src/content/blog/hello-world.md` and `sr
 | Social card (1200×630) | `public/images/social-card.png` |
 | Browser favicons | `public/favicon/` |
 | About page introduction | `src/pages/about/index.astro` |
-| Home page “About” summary and meta description | `src/pages/index.astro` |
+| Home page “About” summary, Education entry and meta description | `src/pages/index.astro` |
 | English interface copy | Components under `src/components/theme/` and `src/components/` |
 | Translations of post dates, reading time and length | `src/libs/utils.ts`, `src/components/PostPreview.astro` |
 
 The `Z.` avatar, social card and favicons are generated brand assets for Zyper, not a personal photo. Both sample posts are placeholders. `scripts/generate-brand-assets.mjs` recreates those assets (`npm run generate:assets` from the project root); it is a maintenance helper, not a runtime dependency.
+
+The red Shanghai Jiao Tong University emblem in `public/images/sjtu-emblem.png` is cropped from the standard colored emblem published in the university's official [Visual Identity System](https://vi.sjtu.edu.cn/index.php/articles/base/1). It appears on the homepage Education card, which links to the official university site; the title, degree and dates are editable in `src/pages/index.astro`.
 
 `site` defaults to the primary domain `https://zyper.pages.dev`. The GitHub link and the About page point to the real account `https://github.com/tune450`. To build for another URL temporarily, set `SITE_URL` in the build environment.
 
@@ -128,7 +130,7 @@ A push to `master` triggers `.github/workflows/deploy.yml` on GitHub Actions:
 
 The complete Deploy Hook URL is a credential. It belongs in the GitHub repository's Actions secret `CLOUDFLARE_DEPLOY_HOOK` and is read only by the last job of the workflow. Do not commit it to the workflow, source or README. No Cloudflare account password or API token is needed in the repository. Pages, RSS, sitemap and the Pagefind search index are generated during each build; since `site` is `https://zyper.pages.dev`, canonical, Open Graph, RSS and sitemap URLs use the primary domain.
 
-**One-time setup (required before automated Cloudflare publishing works):** in the Cloudflare dashboard go to **Workers & Pages → zyper → Settings → Builds & deployments → Deploy hooks**, create a hook for `master`, then add its URL in GitHub under **Settings → Secrets and variables → Actions → New repository secret** with the exact name `CLOUDFLARE_DEPLOY_HOOK`. If the secret is missing, the `cloudflare` job fails loudly with `Missing repository secret CLOUDFLARE_DEPLOY_HOOK; zyper.pages.dev was not triggered.` rather than silently skipping the primary site. Until it is configured, the GitHub Pages mirror still updates on push, while the Cloudflare site must be deployed separately (for example with `npx wrangler pages deploy dist --project-name zyper --branch master` from the project root after authentication).
+**One-time setup (already completed for this repository):** in the Cloudflare dashboard go to **Workers & Pages → zyper → Settings → Builds & deployments → Deploy hooks**, create a hook for `master`, then add its URL in GitHub under **Settings → Secrets and variables → Actions → New repository secret** with the exact name `CLOUDFLARE_DEPLOY_HOOK`. The secret is configured here, and a production `deploy_hook` deployment was triggered and verified on December 17, 2026. If the secret is ever missing, the `cloudflare` job fails loudly with `Missing repository secret CLOUDFLARE_DEPLOY_HOOK; zyper.pages.dev was not triggered.` rather than silently skipping the primary site. Without it, the GitHub Pages mirror still updates on push, while the Cloudflare site must be deployed separately (for example with `npx wrangler pages deploy dist --project-name zyper --branch master` from the project root after authentication).
 
 ### Backup mirror: GitHub Pages
 
@@ -176,6 +178,7 @@ tune450.github.io/
 - `npm run build` passes its Astro type checks and produces 12 pages, including the Pagefind index, RSS and sitemap.
 - Production URLs in the generated HTML/RSS/sitemap use `https://zyper.pages.dev` for canonical, `og:url` and `og:image`. Only the real GitHub account name `tune450` keeps the old handle.
 - Verified in a headless Edge browser at desktop widths and a 390px mobile viewport, in light and dark themes, with no horizontal overflow and no page script exceptions.
+- Verified the homepage Education card at 1440px and 390px in both themes: the English SJTU entry is readable, links to `https://www.sjtu.edu.cn/`, and the 512px emblem loads with no broken images.
 - Verified English search: typing `Zyper` returns **Hello, World** and **About**; the search filter labels and tag values (`guide`, `markdown`, `notes`) are English.
 - The build may print an upstream deprecation notice for Astro's `markdown.remarkPlugins` / `markdown.rehypePlugins` options. It comes from the theme's compatibility layer and does not affect the output.
 - Search is a client-side static index: rebuild after editing posts to refresh results.
