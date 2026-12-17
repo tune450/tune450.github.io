@@ -65,6 +65,7 @@ export const theme: ThemeUserConfig = {
     /** Optional details about the social media accounts for this site. */
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/tune450' },
+      { icon: 'email', label: 'Email', href: 'mailto:taozijun@sjtu.edu.cn' },
       { icon: 'rss', label: 'RSS', href: '/rss.xml' }
     ]
   },

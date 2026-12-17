@@ -23,6 +23,7 @@ These screenshots were captured from the actual production build. (Dark mode was
 - Light and dark themes, responsive on mobile
 - RSS, sitemap, robots.txt and an Open Graph social card
 - English interface throughout: navigation, buttons, theme messages, footer, search UI, filters and accessibility labels (HTML `lang="en"`)
+- Footer with a green-dot motto — “云散月明谁点缀，天容海色本澄清” — and GitHub, Email and RSS links (the email is `taozijun@sjtu.edu.cn`)
 - No comments, activity feed, photo gallery or admin panel; no server or database required
 
 ## Run locally
@@ -101,6 +102,8 @@ Two English sample posts are included: `src/content/blog/hello-world.md` and `sr
 | About page introduction | `src/pages/about/index.astro` |
 | Home page “About” summary, Education entry and meta description | `src/pages/index.astro` |
 | English interface copy | Components under `src/components/theme/` and `src/components/` |
+| Footer motto, green dot and contact icon | `src/components/theme/Footer.astro` |
+| Email address and social links | `src/site.config.ts` |
 | Translations of post dates, reading time and length | `src/libs/utils.ts`, `src/components/PostPreview.astro` |
 
 The `Z.` avatar, social card and favicons are generated brand assets for Zyper, not a personal photo. Both sample posts are placeholders. `scripts/generate-brand-assets.mjs` recreates those assets (`npm run generate:assets` from the project root); it is a maintenance helper, not a runtime dependency.
@@ -179,6 +182,7 @@ tune450.github.io/
 - Production URLs in the generated HTML/RSS/sitemap use `https://zyper.pages.dev` for canonical, `og:url` and `og:image`. Only the real GitHub account name `tune450` keeps the old handle.
 - Verified in a headless Edge browser at desktop widths and a 390px mobile viewport, in light and dark themes, with no horizontal overflow and no page script exceptions.
 - Verified the homepage Education card at 1440px and 390px in both themes: the English SJTU entry is readable, links to `https://www.sjtu.edu.cn/`, and the 512px emblem loads with no broken images.
+- Verified the footer in light and dark themes at 1440px and a 390px viewport: the motto is fully visible beside its green dot, the pulse animation runs, and the icon row is right-aligned on desktop and centered on mobile. The envelope icon links to `mailto:taozijun@sjtu.edu.cn`. With `prefers-reduced-motion: reduce`, the pulse animation is disabled while the solid green dot remains.
 - Verified English search: typing `Zyper` returns **Hello, World** and **About**; the search filter labels and tag values (`guide`, `markdown`, `notes`) are English.
 - The build may print an upstream deprecation notice for Astro's `markdown.remarkPlugins` / `markdown.rehypePlugins` options. It comes from the theme's compatibility layer and does not affect the output.
 - Search is a client-side static index: rebuild after editing posts to refresh results.
