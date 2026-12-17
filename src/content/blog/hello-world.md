@@ -1,24 +1,24 @@
 ---
-title: 你好，世界
-description: 欢迎来到 Zyper 的个人主页与博客，这是本站的第一篇文章。
+title: Hello, World
+description: Welcome to Zyper's personal site and blog — the first post here.
 publishDate: 2026-12-17
 tags:
-  - 随笔
+  - Notes
 ---
 
-欢迎来到 Zyper 的个人主页与博客。这是本站的第一篇文章，也是一份可以随时修改或删除的示例。
+Welcome to Zyper's personal site and blog. This is the first post here, and a placeholder you can edit or delete at any time.
 
-这里会记录学习笔记、项目实践和日常思考。
+This is where I'll share what I'm learning, the projects I'm building, and thoughts from everyday life.
 
-## 这个站点是怎么搭的
+## How This Site Is Built
 
-- 使用 [Astro](https://astro.build/) 做纯静态生成，不需要自己的服务器；
-- 主题基于开源的 Astro Theme Pure，文章用 Markdown 编写；
-- 内容保存在 Git 仓库里，推送到 GitHub 后由 Cloudflare Pages 自动构建并发布；
-- 只保留首页、博客、归档、标签、搜索和关于页，不包含评论、动态和相册。
+- Built with [Astro](https://astro.build/) as a fully static site, so no server of our own is needed.
+- Based on the open-source Astro Theme Pure, with posts written in Markdown.
+- Content lives in a Git repository and is published with Cloudflare Pages.
+- Only the home page, blog, archives, tags, search, and about page are included. There are no comments, activity feed, or photo gallery.
 
-## 接下来
+## What's Next
 
-写下第一篇真正想写的文章，然后慢慢把这里填满。
+Write the first post I really want to write, and fill this place up one post at a time.
 
-> 种一棵树最好的时间是十年前，其次是现在。
+> The best time to plant a tree was ten years ago. The second best time is now.

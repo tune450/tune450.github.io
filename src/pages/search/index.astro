@@ -5,27 +5,27 @@ import PageLayout from '@/layouts/BaseLayout.astro'
 import { integ } from '@/site-config'
 
 const meta = {
-  description: '搜索全站文章',
-  title: '搜索'
+  description: 'Search across all posts',
+  title: 'Search'
 }
 ---
 
 <PageLayout {meta}>
-  <Button title='返回' href='/blog' variant='back' />
+  <Button title='Back' href='/blog' variant='back' />
   <main class='mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>搜索</h1>
+      <h1 class='mb-6 text-3xl font-medium'>Search</h1>
     </div>
 
     <div id='content' class='animate'>
       {
         integ.pagefind ? (
           <>
-            <p>输入关键词或短语，搜索全站文章。</p>
+            <p>Type a keyword or phrase to search all posts.</p>
             <Search />
           </>
         ) : (
-          <p>搜索功能已关闭。</p>
+          <p>Search is disabled.</p>
         )
       }
     </div>

@@ -54,15 +54,12 @@ const footerLink1 = footerConf.links?.filter(({ pos }) => pos === 1) || []
         {
           footerConf.credits && (
             <span>
-              基于
+              Built with{' '}
               <a href='https://github.com/withastro/astro' target='_blank'>
                 Astro
-              </a>
-              与
-              <a href='https://github.com/cworld1/astro-theme-pure' target='_blank'>
-                Pure
-              </a>
-              主题构建
+              </a>{' '}
+              and{' '}
+              <a href='https://github.com/cworld1/astro-theme-pure' target='_blank'>Pure</a>.
             </span>
           )
         }

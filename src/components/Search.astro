@@ -1,5 +1,5 @@
 ---
-// 基于 astro-pure 的 PFSearch 组件，补充了中文界面文案（Apache-2.0）。
+// Pagefind search component based on astro-pure's PFSearch, with custom English UI strings (Apache-2.0).
 import '@pagefind/default-ui/css/ui.css'
 ---
 
@@ -8,7 +8,7 @@ import '@pagefind/default-ui/css/ui.css'
     {
       import.meta.env.DEV ? (
         <div class='w-full rounded-xl border-2 bg-transparent px-4 py-2 pe-3 outline-none focus:border-foreground'>
-          开发模式下搜索暂不可用，执行 npm run build 后可在构建产物中搜索。
+          Search is unavailable in development. Run npm run build to search the built site.
         </div>
       ) : (
         <div id='site-search' />
@@ -35,31 +35,31 @@ import '@pagefind/default-ui/css/ui.css'
             showImages: false,
             showSubResults: true,
             translations: {
-              placeholder: '搜索文章',
-              clear_search: '清除',
-              load_more: '加载更多结果',
-              search_label: '搜索本站',
-              filters_label: '筛选',
-              zero_results: '没有找到与 [SEARCH_TERM] 相关的结果',
-              many_results: '找到 [COUNT] 个与 [SEARCH_TERM] 相关的结果',
-              one_result: '找到 [COUNT] 个与 [SEARCH_TERM] 相关的结果',
-              total_zero_results: '没有结果',
-              total_one_result: '[COUNT] 个结果',
-              total_many_results: '[COUNT] 个结果',
-              alt_search: '没有找到与 [SEARCH_TERM] 相关的结果，改为显示 [DIFFERENT_TERM] 的结果',
-              search_suggestion: '没有找到与 [SEARCH_TERM] 相关的结果，试试以下搜索：',
-              searching: '正在搜索 [SEARCH_TERM]…',
-              results_label: '搜索结果',
-              keyboard_navigate: '切换',
-              keyboard_select: '选择',
-              keyboard_clear: '清除',
-              keyboard_close: '关闭',
-              keyboard_search: '搜索',
-              error_search: '搜索失败',
-              filter_selected_one: '已选 [COUNT] 项',
-              filter_selected_many: '已选 [COUNT] 项',
-              input_hint: '输入时将实时显示结果',
-              loading: '加载中'
+              placeholder: 'Search posts',
+              clear_search: 'Clear',
+              load_more: 'Load more results',
+              search_label: 'Search this site',
+              filters_label: 'Filters',
+              zero_results: 'No results for [SEARCH_TERM]',
+              many_results: 'Found [COUNT] results for [SEARCH_TERM]',
+              one_result: 'Found [COUNT] result for [SEARCH_TERM]',
+              total_zero_results: 'No results',
+              total_one_result: '[COUNT] result',
+              total_many_results: '[COUNT] results',
+              alt_search: 'No results for [SEARCH_TERM]. Showing results for [DIFFERENT_TERM] instead.',
+              search_suggestion: 'No results for [SEARCH_TERM]. Try one of these searches:',
+              searching: 'Searching for [SEARCH_TERM]…',
+              results_label: 'Search results',
+              keyboard_navigate: 'to navigate',
+              keyboard_select: 'to select',
+              keyboard_clear: 'to clear search',
+              keyboard_close: 'to close search',
+              keyboard_search: 'to search',
+              error_search: 'Search failed',
+              filter_selected_one: '[COUNT] filter selected',
+              filter_selected_many: '[COUNT] filters selected',
+              input_hint: 'Results are shown as you type',
+              loading: 'Loading'
             },
             processResult: (result: { url: string; sub_results: Array<{ url: string }> }) => {
               result.url = formatURL(result.url)

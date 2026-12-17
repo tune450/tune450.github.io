@@ -52,3 +52,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages production deployment
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CLOUDFLARE_DEPLOY_HOOK" ]; then
+            echo "::error::Missing repository secret CLOUDFLARE_DEPLOY_HOOK; zyper.pages.dev was not triggered."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --retry 3 --retry-delay 5 --max-time 30 \
+            -X POST "$CLOUDFLARE_DEPLOY_HOOK"

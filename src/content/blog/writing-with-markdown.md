@@ -1,41 +1,41 @@
 ---
-title: 用 Markdown 写作
-description: 这是一个 Markdown 排版示例，展示标题、列表、表格、代码块、引用和数学公式。
+title: Writing with Markdown
+description: A Markdown showcase for headings, lists, tables, code blocks, blockquotes, and math.
 publishDate: 2026-12-16
 tags:
-  - 指南
+  - Guide
   - Markdown
 ---
 
-这篇文章是一个排版示例，也是一份简短的写作速查。发布新文章时，在 `src/content/blog/` 下新建一个 `.md` 文件即可。
+This post is a typography sample and a quick writing reference. To publish a new post, add a new `.md` file under `src/content/blog/`.
 
-## 文字样式
+## Text Styling
 
-可以写**粗体**、*斜体*、~~删除线~~、`行内代码`，以及[外部链接](https://docs.astro.build/)和站内链接（例如 [关于](/about)）。
+Use **bold**, *italic*, ~~strikethrough~~, `inline code`, and [external links](https://docs.astro.build/) or internal links such as [About](/about).
 
-## 列表与引用
+## Lists and Quotes
 
-1. 第一步：写 Markdown
-2. 第二步：提交到 Git 仓库
-3. 第三步：等待自动部署
+1. Step one: Write Markdown.
+2. Step two: Commit to Git.
+3. Step three: Wait for the site to deploy.
 
-无序列表：
+An unordered list:
 
-- 记录学习笔记
-- 整理项目复盘
-- 写下日常思考
+- Capture learning notes
+- Write project retrospectives
+- Record everyday reflections
 
-> 写作是把思考变清晰的过程。
+> Writing is the process of making your thinking clearer.
 
-## 表格
+## Tables
 
-| 元素 | Markdown 写法 | 效果 |
+| Element | Markdown | Result |
 | --- | --- | --- |
-| 标题 | `## 小标题` | 生成二级标题 |
-| 加粗 | `**文字**` | **文字** |
-| 代码 | `` `code` `` | `code` |
+| Heading | `## Subheading` | Creates a level-two heading |
+| Bold | `**text**` | **text** |
+| Code | `` `code` `` | `code` |
 
-## 代码块
+## Code Blocks
 
 ```ts
 type Post = {
@@ -46,29 +46,29 @@ type Post = {
 }
 
 const post: Post = {
-  title: '用 Markdown 写作',
-  description: '一个排版示例。',
+  title: 'Writing with Markdown',
+  description: 'A formatting sample.',
   publishDate: '2026-12-16',
-  tags: ['指南', 'Markdown']
+  tags: ['Guide', 'Markdown']
 }
 
-console.log(`已发布：${post.title}`)
+console.log(`Published: ${post.title}`)
 ```
 
-## 数学公式
+## Math
 
-行内公式：$E = mc^2$
+Inline math: $E = mc^2$
 
-独立公式：
+Display math:
 
 $$
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 $$
 
-## 图片
+## Images
 
-需要配图时，把图片放到 `public/images/`，再用 `![图片描述](/images/文件名.png)` 引用即可。
+When you need an image, put it in `public/images/` and reference it with `![Image description](/images/file-name.png)`.
 
 ---
 
-祝写作愉快。
+Happy writing.

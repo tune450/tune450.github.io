@@ -24,7 +24,7 @@ import config from './src/site.config.ts'
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  // 正式主域名；需要临时指向其它部署地址时，可在构建环境设置 SITE_URL 覆盖。
+  // Production domain; set SITE_URL in the build environment to temporarily point elsewhere.
   site: process.env.SITE_URL || 'https://zyper.pages.dev',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
@@ -39,7 +39,7 @@ export default defineConfig({
   },
 
   // [Adapter]
-  // 纯静态站点：不配置 adapter，构建产物输出到 ./dist。
+  // Fully static site: no adapter; build output goes to ./dist.
   // https://docs.astro.build/en/guides/deploy/
   // Local (standalone)
   // adapter: node({ mode: 'standalone' }),

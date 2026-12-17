@@ -11,7 +11,7 @@ import { Icon } from 'astro-pure/user'
     class='z-30 text-xl font-medium group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
     style='transition:margin-inline 0.3s'
     href='/'
-    aria-label='首页'>{config.title}</a
+    aria-label='Home'>{config.title}</a
   >
 
   <div class='flex items-center gap-x-2'>
@@ -26,7 +26,7 @@ import { Icon } from 'astro-pure/user'
             <a
               href={item.link}
               class='w-full flex-none grow py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
-              aria-label='导航菜单项'
+              aria-label='Navigation menu item'
               data-astro-prefetch
             >
               {item.title}
@@ -34,8 +34,8 @@ import { Icon } from 'astro-pure/user'
           ))
         }
         <div class='flex w-full grow flex-row justify-end gap-x-3 sm:w-fit sm:gap-x-5'>
-          <a class='px-1 py-2 transition-none sm:px-2' href='/search' title='搜索'>
-            <span class='sr-only'>搜索</span>
+          <a class='px-1 py-2 transition-none sm:px-2' href='/search' title='Search'>
+            <span class='sr-only'>Search</span>
             <Icon name='search' class='size-5' />
           </a>
         </div>
@@ -48,7 +48,7 @@ import { Icon } from 'astro-pure/user'
         id='toggleDarkMode'
         class='group/dark box-content size-5 rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
       >
-        <span class='sr-only'>深浅色主题</span>
+        <span class='sr-only'>Toggle color theme</span>
         <Icon class='system size-5 group-hover/dark:text-primary' name='computer' />
         <Icon class='light hidden size-5 group-hover/dark:text-primary' name='sun' />
         <Icon class='dark hidden size-5 group-hover/dark:text-primary' name='moon' />
@@ -57,7 +57,7 @@ import { Icon } from 'astro-pure/user'
         id='toggleMenu'
         class='rounded-md border p-1.5 transition-colors hover:bg-border sm:hidden sm:group-[.not-top]:rounded-xl'
       >
-        <span class='sr-only'>菜单</span>
+        <span class='sr-only'>Menu</span>
         <Icon class='size-5' name='menu' />
       </button>
     </div>
@@ -96,12 +96,12 @@ import { Icon } from 'astro-pure/user'
         const newTheme = setTheme(undefined, true)
         darkModeBtn.dataset.theme = newTheme
         const themeName: Record<string, string> = {
-          system: '跟随系统',
-          light: '浅色',
-          dark: '深色'
+          system: 'system',
+          light: 'light',
+          dark: 'dark'
         }
         const themeKey = String(newTheme ?? 'system')
-        showToast({ message: `已切换为${themeName[themeKey] ?? themeKey}主题` })
+        showToast({ message: `Switched to ${themeName[themeKey] ?? themeKey} theme` })
       })
 
       // Menu

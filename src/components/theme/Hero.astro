@@ -41,7 +41,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
   )
 }
 
-{draft ? <span class='text-red-500'>(草稿)</span> : null}
+{draft ? <span class='text-red-500'>(Draft)</span> : null}
 
 <div class='article-info max-lg:mx-auto'>
   <div class='flex flex-wrap gap-x-4 gap-y-2 text-xs leading-6 text-muted-foreground'>
@@ -54,7 +54,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
           <div class='flex items-center gap-1'>
             <span> / </span>
             <span>
-              更新于
+              Updated
               <FormattedDate
                 class='font-sans'
                 date={updatedDate}
@@ -68,7 +68,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
     {/* Times read */}
     <div class='flex items-center gap-1'>
       <Icon name='time' class='size-5' />
-      {String(remarkPluginFrontmatter.minutesRead).replace(' min', ' 分钟')}
+      {String(remarkPluginFrontmatter.minutesRead)}
     </div>
     {
       // Language
@@ -87,9 +87,9 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
           {tags.map((tag: string, i: number) => (
             <div>
               <a
-                aria-label={`查看带有 ${tag} 标签的更多文章`}
+                aria-label={`View more posts tagged ${tag}`}
                 class='hover:underline hover:underline-offset-4'
-                data-pagefind-filter='标签'
+                data-pagefind-filter='Tag'
                 href={`/tags/${tag}`}
               >
                 {tag}

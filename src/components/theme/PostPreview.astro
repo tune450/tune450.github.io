@@ -66,8 +66,8 @@ const previewData = data as typeof data & Partial<PreviewMetadata>
       {/* title */}
       <div class='flex justify-between flex-grow'>
         <div class={cn(detailed && 'font-medium')}>
-          {previewData.pin && <span class='text-primary me-1'>[置顶]</span>}
-          {data.draft && <span class='text-red-500 me-1'>(草稿)</span>}
+          {previewData.pin && <span class='text-primary me-1'>[Pinned]</span>}
+          {data.draft && <span class='text-red-500 me-1'>(Draft)</span>}
           {data.title}
         </div>
         <svg
@@ -108,7 +108,7 @@ const previewData = data as typeof data & Partial<PreviewMetadata>
               {/* reading time */}
               <span class='flex items-center gap-1'>
                 <Icon name='time' class='size-4' />
-                {String(remarkPluginFrontmatter.minutesRead).replace(' min', ' 分钟')}
+                {String(remarkPluginFrontmatter.minutesRead)}
               </span>
               {/* language */}
               {previewData.language && (
@@ -119,7 +119,7 @@ const previewData = data as typeof data & Partial<PreviewMetadata>
               )}
             </div>
             {data.tags.length > 0 && (
-              <object title='标签' aria-label='标签' aria-labelledby='标签'>
+              <object title='Tags' aria-label='Tags'>
                 <ul class='tag-list mt-1 flex gap-2'>
                   {data.tags.map((tag: string) => (
                     <li>

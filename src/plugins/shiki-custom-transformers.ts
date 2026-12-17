@@ -94,7 +94,7 @@ export const addCopyButton = (timeout?: number): ShikiTransformer => {
         'button',
         {
           class: 'copy text-muted-foreground p-1 box-content border rounded-lg bg-card',
-          'aria-label': '复制代码',
+          'aria-label': 'Copy code',
           'data-pagefind-ignore': 'true',
           'data-code': this.source,
           onclick: `
@@ -136,7 +136,7 @@ export const addCollapse = (displayLineCount?: number): ShikiTransformer => {
         'button',
         {
           class: 'collapse-toggle bg-card text-muted-foreground rounded-lg m-2',
-          'aria-label': '展开或折叠代码块',
+          'aria-label': 'Expand or collapse code block',
           'data-pagefind-ignore': 'true',
           onclick: "this.parentElement.classList.toggle('collapsed')"
         },
@@ -144,7 +144,7 @@ export const addCollapse = (displayLineCount?: number): ShikiTransformer => {
           h('svg', { class: 'size-5' }, [
             h('use', { href: '/icons/code.svg#mingcute-arrow-down-line' })
           ]),
-            h('span', { class: 'desc' }, ' 代码')
+            h('span', { class: 'desc' }, ' Code')
         ]
       )
       node.children.push(collapse)

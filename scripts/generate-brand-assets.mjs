@@ -1,6 +1,6 @@
-// 生成 Zyper 的品牌素材：头像、favicon、社交分享图。
-// 用法：npm run generate:assets
-// 生成后可以直接用同名文件替换为自己的图片，或改这里的 SVG 重新生成。
+// Generate Zyper's brand assets: avatar, favicons, and the social share card.
+// Usage: npm run generate:assets
+// Replace the generated files with your own images, or edit the SVGs below and regenerate.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
@@ -66,14 +66,14 @@ const socialCardSvg = `
   <rect width="1200" height="630" fill="url(#glowA)"/>
   <rect width="1200" height="630" fill="url(#glowB)"/>
 
-  <!-- 右侧装饰圆环 -->
+  <!-- Decorative rings on the right -->
   <g fill="none" stroke="#A5F3FC" stroke-opacity=".13">
     <circle cx="1000" cy="315" r="298" stroke-width="1.5"/>
     <circle cx="1000" cy="315" r="232" stroke-width="1.5"/>
     <circle cx="1000" cy="315" r="166" stroke-width="1.5"/>
   </g>
 
-  <!-- 右侧署名徽章 -->
+  <!-- Zyper monogram badge on the right -->
   <g transform="translate(860 130)">
     <rect x="6" y="8" width="290" height="350" rx="60" fill="#020617" opacity=".45"/>
     <rect width="290" height="350" rx="60" fill="url(#badge)" stroke="#67E8F9" stroke-opacity=".35" stroke-width="1.5"/>
@@ -81,15 +81,15 @@ const socialCardSvg = `
     <circle cx="230" cy="238" r="22" fill="url(#dot)"/>
   </g>
 
-  <!-- 左侧文字 -->
+  <!-- Text on the left -->
   <text x="92" y="138" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="25" letter-spacing="6" fill="#67E8F9">PERSONAL SITE · BLOG</text>
   <text x="84" y="304" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="156" letter-spacing="-2" fill="#F8FAFC">Zyper</text>
-  <text x="92" y="392" font-family="'Microsoft YaHei','Noto Sans SC','Segoe UI',sans-serif" font-weight="400" font-size="40" fill="#CBD5E1">记录学习、项目与日常思考</text>
+  <text x="92" y="392" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="400" font-size="38" fill="#CBD5E1">Learning, building, and writing.</text>
   <rect x="92" y="470" width="44" height="4" rx="2" fill="#22D3EE"/>
   <text x="154" y="480" font-family="'Cascadia Code','Consolas',monospace" font-size="25" letter-spacing="3" fill="#94A3B8">ASTRO · MARKDOWN · OPEN SOURCE</text>
 </svg>`
 
-/** 把多张 PNG 打包成一个 PNG 压缩的 ICO 文件。 */
+/** Pack multiple PNG images into a PNG-compressed ICO file. */
 function makeIco(pngEntries) {
   const header = Buffer.alloc(6)
   header.writeUInt16LE(0, 0)

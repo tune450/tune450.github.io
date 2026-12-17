@@ -7,17 +7,17 @@ export const theme: ThemeUserConfig = {
   /** Will be used in index page & copyright declaration */
   author: 'Zyper',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: 'Zyper 的个人主页与博客',
+  description: "Zyper's personal site and blog",
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.svg',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
   socialCard: '/images/social-card.png',
   /** Specify the default language for this site. */
   locale: {
-    lang: 'zh-CN',
-    attrs: 'zh_CN',
+    lang: 'en',
+    attrs: 'en_US',
     // Date locale
-    dateLocale: 'zh-CN',
+    dateLocale: 'en-US',
     dateOptions: {
       day: 'numeric',
       month: 'short',
@@ -27,7 +27,7 @@ export const theme: ThemeUserConfig = {
   /** Set a logo image to show in the homepage. */
   logo: {
     src: '/src/assets/avatar.png',
-    alt: 'Zyper 的头像'
+    alt: 'Zyper avatar'
   },
 
   titleDelimiter: '•',
@@ -48,9 +48,9 @@ export const theme: ThemeUserConfig = {
   /** Configure the header of your site. */
   header: {
     menu: [
-      { title: '博客', link: '/blog' },
-      { title: '归档', link: '/archives' },
-      { title: '关于', link: '/about' }
+      { title: 'Blog', link: '/blog' },
+      { title: 'Archives', link: '/archives' },
+      { title: 'About', link: '/about' }
     ]
   },
 

@@ -1,72 +1,72 @@
-# Zyper 的个人主页与博客
+# Zyper — Personal Site & Blog
 
-一个纯静态的中文个人主页与博客：Astro 生成页面，Markdown 写文章，Pagefind 提供全文搜索，正式站点托管在 Cloudflare Pages（<https://zyper.pages.dev/>），GitHub Pages 作为自动同步的备用地址。视觉上借用了 [arthals.ink](https://arthals.ink/) 那种克制、以内容为主的阅读体验，但代码来自开源的 [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure)（未复制 arthals.ink 的私有代码）。
+A static, English-language personal site built with Astro, Markdown and Pagefind. The primary site is hosted on Cloudflare Pages at <https://zyper.pages.dev/>, with a GitHub Pages mirror at <https://tune450.github.io/>. The reading experience is inspired by the calm, content-first style of [arthals.ink](https://arthals.ink/), while the implementation uses the open-source [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure) (no private code was copied from arthals.ink).
 
-## 预览
+## Preview
 
-以下截图均由本地实际构建后的页面生成。
+These screenshots were captured from the actual production build. (Dark mode was used for the captures.)
 
-| 首页 | 博客列表 |
+| Home | Blog |
 | --- | --- |
-| ![首页](docs/screenshots/home.png) | ![博客列表](docs/screenshots/blog.png) |
+| ![Home](docs/screenshots/home.png) | ![Blog](docs/screenshots/blog.png) |
 
-| 文章页 | 手机端首页（390px） |
+| Article | Mobile home (390px) |
 | --- | --- |
-| ![文章页](docs/screenshots/article.png) | ![手机端首页](docs/screenshots/mobile-home.png) |
+| ![Article](docs/screenshots/article.png) | ![Mobile home](docs/screenshots/mobile-home.png) |
 
-## 已实现的功能
+## Features
 
-- 首页：头像、简介、最新文章
-- 博客：分页列表、文章详情、标签、归档
-- 阅读体验：Markdown 排版、代码高亮与复制、数学公式（KaTeX）、目录、图片缩放
-- 站内搜索：Pagefind 纯静态全文搜索，可按标签筛选
-- 浅色 / 深色主题、手机端响应式布局
-- RSS、sitemap、robots.txt、Open Graph 分享卡片
-- 界面中文化：导航、按钮、主题提示、版权区、标签筛选等
-- 不包含评论、动态、相册和后台，也不需要服务器或数据库
+- Home page with avatar, short introduction and latest posts
+- Blog with paginated post lists, article pages, tags and yearly archives
+- Reading experience: Markdown typography, syntax highlighting with a copy button, KaTeX math, table of contents and image zoom
+- Static full-text search with Pagefind, including tag filters
+- Light and dark themes, responsive on mobile
+- RSS, sitemap, robots.txt and an Open Graph social card
+- English interface throughout: navigation, buttons, theme messages, footer, search UI, filters and accessibility labels (HTML `lang="en"`)
+- No comments, activity feed, photo gallery or admin panel; no server or database required
 
-## 本地运行
+## Run locally
 
-环境要求：Node.js `>= 22.12.0`、npm；可选 Git。首次安装依赖和构建时建议联网。
+Requirements: Node.js `>= 22.12.0` and npm. Internet access is needed for the initial dependency install. On Windows PowerShell, use `npm.cmd` if script execution policy blocks `npm.ps1`.
 
 ```bash
 cd astro-blog
 npm install
 
-# 开发模式（热更新）
+# Development server with hot reload
 npm run dev
 
-# 生产构建，产物输出到 dist/
+# Production build; output goes to dist/
 npm run build
 
-# 本地预览构建产物
+# Preview the production build locally
 npm run preview
 ```
 
-默认开发 / 预览地址是 <http://localhost:4321>（若端口被占用，命令会提示新端口）。
+The default dev/preview address is <http://localhost:4321> (a different port is reported if 4321 is already in use).
 
-> 预览或线上访问时请使用无尾斜杠路径，例如 `/blog/writing-with-markdown`。项目设置了 `trailingSlash: 'never'`；直接给规范地址加 `/` 可能得到 404。另外，不要用 `file://` 直接打开 `dist/index.html`，搜索和脚本需要 HTTP 环境。
+> Use extensionless URLs in previews and on the live site, for example `/blog/writing-with-markdown`. The project sets `trailingSlash: 'never'`, so appending `/` to a canonical URL may return 404. Do not open `dist/index.html` via `file://`: search and scripts need HTTP.
 
-## 写一篇新文章
+## Write a new post
 
-在 `src/content/blog/` 下新建 Markdown 文件，例如 `my-first-post.md`：
+Create a Markdown file under `src/content/blog/`, for example `my-first-post.md`:
 
 ````md
 ---
-title: 我的第一篇文章
-description: 用一两句话概括这篇文章，它会显示在列表、搜索和分享卡片里。
+title: My First Post
+description: A short summary for post lists, search and social cards.
 publishDate: 2026-12-20
 tags:
-  - 随笔
+  - Notes
 ---
 
-正文从这里开始。可以写 **加粗**、`行内代码`、列表、引用、表格和图片。
+Start writing here. You can use **bold**, `inline code`, lists, quotes, tables and images.
 
-## 小标题
+## A section heading
 
-行内公式：$E = mc^2$
+Inline math: $E = mc^2$
 
-独立公式：
+Display math:
 
 $$
 \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
@@ -77,96 +77,106 @@ console.log('Hello, world!')
 ```
 ````
 
-说明：
+Notes:
 
-- `title` 最多 60 个字符，`description` 最多 160 个字符，二者必填。
-- `publishDate` 必填，格式建议 `YYYY-MM-DD`。
-- `tags` 可选，会自动生成对应标签页。
-- 可选字段：`updatedDate`、`heroImage`、`draft: true`（草稿）、`pin: true`（置顶）。
-- 文件名就是文章 URL 的一部分，建议使用小写英文和连字符：`src/content/blog/my-first-post.md` → `/blog/my-first-post`。
-- 页面已自动显示文章标题，正文无需重复写一级标题。
-- 图片可放到 `public/images/`，再用 `![图片描述](/images/文件名.png)` 引用。
+- `title` is limited to 60 characters and `description` to 160; both are required.
+- `publishDate` is required; `YYYY-MM-DD` is recommended.
+- `tags` is optional and generates tag pages automatically.
+- Optional fields: `updatedDate`, `heroImage`, `draft: true` (hidden), `pin: true` (pinned).
+- The filename becomes part of the URL; lowercase words and hyphens are recommended: `src/content/blog/my-first-post.md` → `/blog/my-first-post`.
+- The page renders the title automatically, so do not repeat it as an H1 in the body.
+- Put images in `public/images/` and reference them as `![Alt text](/images/file-name.png)`.
 
-现有两篇示例文章在 `src/content/blog/hello-world.md` 和 `src/content/blog/writing-with-markdown.md`，可以直接改写或删除。
+Two English sample posts are included: `src/content/blog/hello-world.md` and `src/content/blog/writing-with-markdown.md`. Edit or remove them freely.
 
-## 换成你自己的内容
+## Make it yours
 
-| 想修改的内容 | 位置 |
+| What to change | Where |
 | --- | --- |
-| 站点标题、作者、描述、菜单、GitHub / RSS 链接 | `src/site.config.ts` |
-| 线上域名、字体、Markdown 扩展、站点配置 | `astro.config.ts` |
-| 头像（首页与页脚） | `src/assets/avatar.png` |
-| 社交分享图（1200×630） | `public/images/social-card.png` |
-| 浏览器 favicon | `public/favicon/` |
-| 关于页自我介绍 | `src/pages/about/index.astro` |
-| 首页“关于”摘要 | `src/pages/index.astro` |
-| 中文界面文案 | `src/components/theme/` 下的组件 |
+| Site title, author, description, menus, GitHub / RSS links | `src/site.config.ts` |
+| Production URL, fonts, Markdown extensions, integrations | `astro.config.ts` |
+| Avatar (home page and footer) | `src/assets/avatar.png` |
+| Social card (1200×630) | `public/images/social-card.png` |
+| Browser favicons | `public/favicon/` |
+| About page introduction | `src/pages/about/index.astro` |
+| Home page “About” summary and meta description | `src/pages/index.astro` |
+| English interface copy | Components under `src/components/theme/` and `src/components/` |
+| Translations of post dates, reading time and length | `src/libs/utils.ts`, `src/components/PostPreview.astro` |
 
-当前的 `Z.` 字母头像、分享图和 favicon 是为 Zyper 生成的品牌素材，不是你的个人照片；两篇示例文章也是占位内容。上线前按需要替换即可。`scripts/generate-brand-assets.mjs` 是生成这些素材的脚本（`npm run generate:assets`），仅用于复现，不是运行站点的必需依赖。
+The `Z.` avatar, social card and favicons are generated brand assets for Zyper, not a personal photo. Both sample posts are placeholders. `scripts/generate-brand-assets.mjs` recreates those assets (`npm run generate:assets` from the project root); it is a maintenance helper, not a runtime dependency.
 
-站点的 `site` 默认是正式主域 `https://zyper.pages.dev`，社交链接和关于页指向真实的 GitHub 账号 `https://github.com/tune450`。如需临时把构建指向其它地址，可在构建环境设置 `SITE_URL`。
+`site` defaults to the primary domain `https://zyper.pages.dev`. The GitHub link and the About page point to the real account `https://github.com/tune450`. To build for another URL temporarily, set `SITE_URL` in the build environment.
 
-## 部署与自动发布
+## Deployment and publishing
 
-### 正式主域：Cloudflare Pages
+### Primary: Cloudflare Pages
 
-正式站点地址为 <https://zyper.pages.dev/>。Cloudflare Pages 项目名为 `zyper`，已通过 Git 集成连接 GitHub 仓库 [tune450/tune450.github.io](https://github.com/tune450/tune450.github.io)：
+The primary site is <https://zyper.pages.dev/>. The Cloudflare Pages project is named `zyper` and is connected to the GitHub repository [tune450/tune450.github.io](https://github.com/tune450/tune450.github.io):
 
-- 生产分支：`master`（仓库根目录就是 Astro 项目根目录）
-- 构建命令：`npm run build`
-- 输出目录：`dist`
-- 构建环境变量：`NODE_VERSION=22`
-- 自动部署：推送到 `master` 后由 Cloudflare Pages 自动安装依赖、构建并发布
+- Production branch: `master` (the repository root is the Astro project root)
+- Build command: `npm run build`
+- Output directory: `dist`
+- Build environment variable: `NODE_VERSION=22`
 
-不需要手动上传 `dist/`，也不需要把 Cloudflare Token 放进仓库。页面、RSS、sitemap 和 Pagefind 搜索索引都在构建时生成；`site` 已是 `https://zyper.pages.dev`，所以 canonical、Open Graph、RSS 与 sitemap 都指向正式主域。
+### How a publish synchronizes both sites
 
-### 自动同步的备份：GitHub Pages
+A push to `master` triggers `.github/workflows/deploy.yml` on GitHub Actions:
 
-同一推送也会触发仓库里的 `.github/workflows/deploy.yml`，由 GitHub Actions 构建后更新备用地址 <https://tune450.github.io/>。两条流水线使用同一份源码；备用地址里的 canonical 等链接会指回正式主域。若只需要一个发布渠道，可以删除该工作流；保留它则不依赖 Cloudflare 也可完成构建校验和回退。
+1. **build** installs dependencies with `npm ci`, runs the production build, and uploads `dist`.
+2. **deploy** publishes the artifact to the GitHub Pages mirror at <https://tune450.github.io/>.
+3. **cloudflare** (after `build`) sends an empty `POST` request to the Cloudflare Pages Deploy Hook. Cloudflare then pulls the latest `master` commit and builds and publishes the primary site with its own Git integration.
 
-### 发布更新
+The complete Deploy Hook URL is a credential. It belongs in the GitHub repository's Actions secret `CLOUDFLARE_DEPLOY_HOOK` and is read only by the last job of the workflow. Do not commit it to the workflow, source or README. No Cloudflare account password or API token is needed in the repository. Pages, RSS, sitemap and the Pagefind search index are generated during each build; since `site` is `https://zyper.pages.dev`, canonical, Open Graph, RSS and sitemap URLs use the primary domain.
+
+**One-time setup (required before automated Cloudflare publishing works):** in the Cloudflare dashboard go to **Workers & Pages → zyper → Settings → Builds & deployments → Deploy hooks**, create a hook for `master`, then add its URL in GitHub under **Settings → Secrets and variables → Actions → New repository secret** with the exact name `CLOUDFLARE_DEPLOY_HOOK`. If the secret is missing, the `cloudflare` job fails loudly with `Missing repository secret CLOUDFLARE_DEPLOY_HOOK; zyper.pages.dev was not triggered.` rather than silently skipping the primary site. Until it is configured, the GitHub Pages mirror still updates on push, while the Cloudflare site must be deployed separately (for example with `npx wrangler pages deploy dist --project-name zyper --branch master` from the project root after authentication).
+
+### Backup mirror: GitHub Pages
+
+The same push deploys the backup at <https://tune450.github.io/>. Both sites use the same source. Canonical, RSS and sitemap links in the backup point to the primary domain. If only one publishing channel is wanted, the workflow or the GitHub Pages target can be removed; keeping the mirror gives an independent copy and a fallback.
+
+### Publishing an update
 
 ```bash
 git add .
-git commit -m "更新内容"
+git commit -m "Update site content"
 git push
 ```
 
-推送后访问 <https://zyper.pages.dev/> 即可看到更新（CDN 可能需要短暂刷新）。部署记录在 Cloudflare 控制台的 **Workers & Pages → zyper → Deployments**；GitHub Actions 的构建记录在仓库 **Actions → Deploy to GitHub Pages**，也可在那里手动触发备用部署。
+After a successful run, see <https://zyper.pages.dev/> (allow a short time for the CDN to update). Cloudflare deployment history is under **Workers & Pages → zyper → Deployments**; GitHub Actions history is under the repository's **Actions → Deploy to GitHub Pages**, where a backup deployment can also be started manually.
 
-### 迁移或成本
+### Migration and cost notes
 
-- Cloudflare 的 Git 集成、生产分支和 `NODE_VERSION` 等设置在 Cloudflare Pages 项目里，不在仓库中；换账号或删除项目后需要重新创建项目并绑定仓库（本地的 `astro.config.ts` 不需要改）。
-- 工作流和文档都假设仓库根目录就是 Astro 项目根目录；GitHub Actions 使用 Node 22、`npm ci`、`npm run build`、`actions/upload-pages-artifact` 和 `actions/deploy-pages`，权限只需 `contents: read`、`pages: write`、`id-token: write`。
-- 当前使用平台提供的 `zyper.pages.dev`，无需购买域名，也没有后端、数据库或服务器租费；以后若购买自定义域名，需要在 Cloudflare Pages 添加域名、配置 DNS，并修改 `astro.config.ts` 的 `site`。
-- `zyper.pages.dev` 是 Cloudflare Pages 项目名决定的；若改名，需要连同域名、`site`、`SITE_URL` 和仓库里的品牌信息一并更新。
+- Cloudflare's production branch, `NODE_VERSION` and Deploy Hook live in the Pages project, not in the repo. Moving accounts or recreating the project means creating the project and hook again and updating the GitHub secret `CLOUDFLARE_DEPLOY_HOOK`; `astro.config.ts` does not need to change.
+- The workflow assumes the repository root is the Astro root. GitHub Actions use Node 22, `npm ci`, `npm run build`, `actions/upload-pages-artifact` and `actions/deploy-pages`. The `cloudflare` job only reads the Deploy Hook secret. The two publishing jobs both depend only on `build` and do not wait on each other. Workflow permissions are `contents: read`, `pages: write` and `id-token: write`.
+- `zyper.pages.dev` is the free platform subdomain determined by the Pages project name; no custom domain, server, database or backend fees are involved. A future custom domain would need DNS configuration in Cloudflare Pages and a matching `site` in `astro.config.ts`.
+- Renaming the project changes the `pages.dev` hostname, so the domain in `astro.config.ts`, any `SITE_URL` override, and brand references would need to be updated together.
 
-## 项目结构
+## Project structure
 
 ```text
 tune450.github.io/
 ├─ src/
-│  ├─ content/blog/          文章 Markdown
-│  ├─ pages/                 首页、博客、归档、标签、搜索、关于
-│  ├─ components/theme/      本地化的中文主题组件
-│  ├─ plugins/               标题锚点、代码块、KaTeX 等扩展
-│  ├─ assets/avatar.png      头像
-│  ├─ site.config.ts         站点信息与功能开关
-│  └─ content.config.ts      文章 frontmatter 校验
-├─ public/                   favicon、分享图、静态图片
-├─ docs/screenshots/         README 预览截图
-├─ scripts/                  素材生成与清理脚本
-├─ astro.config.ts           域名、字体、Markdown、主题集成
+│  ├─ content/blog/          Markdown posts
+│  ├─ pages/                 Home, blog, archives, tags, search, about, 404
+│  ├─ components/theme/      Customized theme components (English interface)
+│  ├─ plugins/               Heading anchors, code block and KaTeX extensions
+│  ├─ assets/avatar.png      Avatar
+│  ├─ site.config.ts         Site identity and feature switches
+│  └─ content.config.ts      Post frontmatter validation
+├─ public/                   Favicons, social card, static images
+├─ docs/screenshots/         README previews (English build)
+├─ scripts/                  Brand asset generation and repo helpers
+├─ astro.config.ts           URL, fonts, Markdown, theme integrations
 ├─ .github/workflows/deploy.yml
 └─ package.json
 ```
 
-## 已验证与已知边界
+## Verified behavior and known boundaries
 
-- `npm run build` 通过：Astro 类型检查与构建无错误；当前生成 12 个页面，搜索索引和 RSS 正常。
-- 正式主域为 `https://zyper.pages.dev`；构建产物里的 canonical、`og:url`、`og:image`、RSS 与 sitemap 均使用该域名。站内只有真实的 GitHub 账号 `tune450` 仍保留旧用户名。
-- 使用本机 Edge 无头浏览器实测桌面端、390px 手机视口、浅色与深色主题，页面无横向溢出。
-- 实测搜索“数学公式”返回《用 Markdown 写作》及对应章节，搜索“Zyper”返回《你好，世界》和关于页；搜索筛选标签显示为中文。
-- 构建日志可能提示 Astro 的 `markdown.remarkPlugins / rehypePlugins` 配置项已弃用，这是上游主题兼容提示，不影响产物。
-- 搜索为纯前端静态索引，修改文章后需要重新构建才会更新索引。
-- `LICENSE` 保留了上游主题的 Apache-2.0 许可；你可以在仓库中另外添加自己的文章版权声明。
+- `npm run build` passes its Astro type checks and produces 12 pages, including the Pagefind index, RSS and sitemap.
+- Production URLs in the generated HTML/RSS/sitemap use `https://zyper.pages.dev` for canonical, `og:url` and `og:image`. Only the real GitHub account name `tune450` keeps the old handle.
+- Verified in a headless Edge browser at desktop widths and a 390px mobile viewport, in light and dark themes, with no horizontal overflow and no page script exceptions.
+- Verified English search: typing `Zyper` returns **Hello, World** and **About**; the search filter labels and tag values (`guide`, `markdown`, `notes`) are English.
+- The build may print an upstream deprecation notice for Astro's `markdown.remarkPlugins` / `markdown.rehypePlugins` options. It comes from the theme's compatibility layer and does not affect the output.
+- Search is a client-side static index: rebuild after editing posts to refresh results.
+- `LICENSE` keeps the upstream Astro Theme Pure Apache-2.0 license. You may add your own content license separately.

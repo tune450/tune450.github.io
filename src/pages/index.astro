@@ -22,7 +22,7 @@ if (!images[imagePath])
   )
 ---
 
-<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
+<PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
   <main class='flex w-full flex-col items-center'>
     <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
       <Image
@@ -47,16 +47,17 @@ if (!images[imagePath])
     </section>
 
     <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
-      <Section title='关于'>
+      <Section title='About'>
         <p class='text-muted-foreground'>
-          你好，我是 Zyper。这里是我的个人主页与博客，用来记录学习笔记和日常思考。
+          Hi, I'm Zyper. This is my personal site and blog, where I share what I'm learning,
+          building, and thinking about.
         </p>
-        <Button title='更多关于我' class='w-fit self-end' href='/about' variant='ahead' />
+        <Button title='More about me' class='w-fit self-end' href='/about' variant='ahead' />
       </Section>
 
       {
         allPostsByDate.length > 0 && (
-          <Section title='最新文章'>
+          <Section title='Latest Posts'>
             <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
               {allPostsByDate.map((p) => (
                 <li class='flex flex-col gap-x-2 sm:flex-row'>
@@ -64,7 +65,7 @@ if (!images[imagePath])
                 </li>
               ))}
             </ul>
-            <Button title='全部文章' class='w-fit self-end' href='/blog' variant='ahead' />
+            <Button title='All posts' class='w-fit self-end' href='/blog' variant='ahead' />
           </Section>
         )
       }

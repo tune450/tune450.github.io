@@ -48,13 +48,13 @@ const shares = {
   {/* common info */}
   <div class='flex flex-row flex-wrap justify-start gap-x-5 gap-y-1 sm:gap-x-8'>
     <div class='flex gap-x-2 sm:flex-col'>
-      <span>作者</span>
+      <span>Author</span>
       <span class='text-sm text-foreground max-sm:place-self-center'>{config.author}</span>
     </div>
     {
       publishDate && (
         <div class='flex gap-x-2 sm:min-w-16 sm:flex-col'>
-          <span>发布于</span>
+          <span>Published</span>
           <span class='text-sm text-foreground max-sm:place-self-center'>
             {getFormattedDate(publishDate, {
               month: 'long'
@@ -64,7 +64,7 @@ const shares = {
       )
     }
     <div class='flex gap-x-2 sm:flex-col'>
-      <span>版权协议</span>
+      <span>License</span>
       <a
         class='text-sm text-foreground max-sm:place-self-center'
         href='https://creativecommons.org/licenses/by-nc-sa/4.0/'
@@ -80,14 +80,14 @@ const shares = {
     <div class='flex flex-row gap-3'>
       <button
         id='copy-link'
-        aria-label='复制链接'
+        aria-label='Copy link'
         class='group rounded-full bg-muted p-1 text-muted-foreground transition-colors hover:text-primary sm:p-1.5'
       >
         <Icon class='size-5' name='link' />
       </button>
       <button
         id='get-qrcode'
-        aria-label='显示二维码'
+        aria-label='Show QR code'
         class='group rounded-full bg-muted p-1 text-muted-foreground transition-colors hover:text-primary sm:p-1.5'
       >
         <Icon class='size-5' name='qrcode' />
@@ -98,7 +98,7 @@ const shares = {
             href={shares[share].link}
             target='_blank'
             id={`share-${share}`}
-            aria-label={`分享到 ${share}`}
+            aria-label={`Share on ${share}`}
             class='group rounded-full bg-muted p-1 text-muted-foreground transition-colors hover:text-primary sm:p-1.5'
           >
             <Icon class='size-5' name={share} />
@@ -128,7 +128,7 @@ const shares = {
   copyLink?.addEventListener('click', () => {
     navigator.clipboard.writeText(window.location.href)
     // Show toast
-    showToast({ message: '链接已复制' })
+    showToast({ message: 'Link copied' })
   })
 
   // QRCode
