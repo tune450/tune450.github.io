@@ -1,12 +1,12 @@
 ---
 title: 你好，世界
-description: 欢迎来到 tune450 的个人主页与博客，这是本站的第一篇文章。
+description: 欢迎来到 Zyper 的个人主页与博客，这是本站的第一篇文章。
 publishDate: 2026-12-17
 tags:
   - 随笔
 ---
 
-欢迎来到 [tune450](https://github.com/tune450) 的个人主页与博客。这是本站的第一篇文章，也是一份可以随时修改或删除的示例。
+欢迎来到 Zyper 的个人主页与博客。这是本站的第一篇文章，也是一份可以随时修改或删除的示例。
 
 这里会记录学习笔记、项目实践和日常思考。
 
@@ -14,7 +14,7 @@ tags:
 
 - 使用 [Astro](https://astro.build/) 做纯静态生成，不需要自己的服务器；
 - 主题基于开源的 Astro Theme Pure，文章用 Markdown 编写；
-- 内容保存在 Git 仓库里，推送到 GitHub 后由 GitHub Actions 自动构建部署；
+- 内容保存在 Git 仓库里，推送到 GitHub 后由 Cloudflare Pages 自动构建并发布；
 - 只保留首页、博客、归档、标签、搜索和关于页，不包含评论、动态和相册。
 
 ## 接下来

@@ -1,6 +1,6 @@
-# tune450 的个人主页与博客
+# Zyper 的个人主页与博客
 
-一个纯静态的中文个人主页与博客：Astro 生成页面，Markdown 写文章，Pagefind 提供全文搜索，可免费部署到 GitHub Pages。视觉上借用了 [arthals.ink](https://arthals.ink/) 那种克制、以内容为主的阅读体验，但代码来自开源的 [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure)（未复制 arthals.ink 的私有代码）。
+一个纯静态的中文个人主页与博客：Astro 生成页面，Markdown 写文章，Pagefind 提供全文搜索，正式站点托管在 Cloudflare Pages（<https://zyper.pages.dev/>），GitHub Pages 作为自动同步的备用地址。视觉上借用了 [arthals.ink](https://arthals.ink/) 那种克制、以内容为主的阅读体验，但代码来自开源的 [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure)（未复制 arthals.ink 的私有代码）。
 
 ## 预览
 
@@ -98,19 +98,31 @@ console.log('Hello, world!')
 | 头像（首页与页脚） | `src/assets/avatar.png` |
 | 社交分享图（1200×630） | `public/images/social-card.png` |
 | 浏览器 favicon | `public/favicon/` |
-| 关于页自我介绍 | `src/pages/about.astro` |
+| 关于页自我介绍 | `src/pages/about/index.astro` |
 | 首页“关于”摘要 | `src/pages/index.astro` |
 | 中文界面文案 | `src/components/theme/` 下的组件 |
 
-当前的 `t.` 字母头像、分享图和 favicon 是为这个脚手架生成的抽象占位品牌素材，不是你的个人照片；两篇示例文章也是占位内容。上线前按需要替换即可。`scripts/generate-brand-assets.mjs` 是生成这些占位素材的脚本，仅用于复现，不是运行站点的必需依赖。
+当前的 `Z.` 字母头像、分享图和 favicon 是为 Zyper 生成的品牌素材，不是你的个人照片；两篇示例文章也是占位内容。上线前按需要替换即可。`scripts/generate-brand-assets.mjs` 是生成这些素材的脚本（`npm run generate:assets`），仅用于复现，不是运行站点的必需依赖。
 
-站点的 `site` 默认是 `https://tune450.github.io`，社交链接默认指向 `https://github.com/tune450`；它们对应本地的 tune450 身份，如与实际部署地址不同请一并修改。
+站点的 `site` 默认是正式主域 `https://zyper.pages.dev`，社交链接和关于页指向真实的 GitHub 账号 `https://github.com/tune450`。如需临时把构建指向其它地址，可在构建环境设置 `SITE_URL`。
 
-## 部署到 GitHub Pages
+## 部署与自动发布
 
-目标仓库是 [tune450/tune450.github.io](https://github.com/tune450/tune450.github.io)，站点地址为 <https://tune450.github.io/>。仓库的默认分支是 `master`，仓库根目录就是 Astro 项目的根目录（即本地 `astro-blog` 里的内容）。
+### 正式主域：Cloudflare Pages
 
-项目包含 `.github/workflows/deploy.yml`，推送到 `master`（或 `main`）后由 GitHub Actions 自动运行 `npm ci` 和 `npm run build`，再部署 `dist/` 到 GitHub Pages。仓库的 **Settings → Pages → Build and deployment → Source** 应保持为 **GitHub Actions**；无需配置任何仓库 Secret，页面及搜索索引都在构建时生成。
+正式站点地址为 <https://zyper.pages.dev/>。Cloudflare Pages 项目名为 `zyper`，已通过 Git 集成连接 GitHub 仓库 [tune450/tune450.github.io](https://github.com/tune450/tune450.github.io)：
+
+- 生产分支：`master`（仓库根目录就是 Astro 项目根目录）
+- 构建命令：`npm run build`
+- 输出目录：`dist`
+- 构建环境变量：`NODE_VERSION=22`
+- 自动部署：推送到 `master` 后由 Cloudflare Pages 自动安装依赖、构建并发布
+
+不需要手动上传 `dist/`，也不需要把 Cloudflare Token 放进仓库。页面、RSS、sitemap 和 Pagefind 搜索索引都在构建时生成；`site` 已是 `https://zyper.pages.dev`，所以 canonical、Open Graph、RSS 与 sitemap 都指向正式主域。
+
+### 自动同步的备份：GitHub Pages
+
+同一推送也会触发仓库里的 `.github/workflows/deploy.yml`，由 GitHub Actions 构建后更新备用地址 <https://tune450.github.io/>。两条流水线使用同一份源码；备用地址里的 canonical 等链接会指回正式主域。若只需要一个发布渠道，可以删除该工作流；保留它则不依赖 Cloudflare 也可完成构建校验和回退。
 
 ### 发布更新
 
@@ -120,21 +132,14 @@ git commit -m "更新内容"
 git push
 ```
 
-也可以在 GitHub 仓库的 **Actions → Deploy to GitHub Pages → Run workflow** 手动触发。工作流完成后访问 <https://tune450.github.io/>；首次或缓存未刷新时可稍等片刻。
+推送后访问 <https://zyper.pages.dev/> 即可看到更新（CDN 可能需要短暂刷新）。部署记录在 Cloudflare 控制台的 **Workers & Pages → zyper → Deployments**；GitHub Actions 的构建记录在仓库 **Actions → Deploy to GitHub Pages**，也可在那里手动触发备用部署。
 
-### 迁移或重建仓库
+### 迁移或成本
 
-1. 创建一个公开仓库并命名为 `tune450.github.io`（只有这个仓库名会得到根地址 `https://tune450.github.io/`）。
-2. 将项目文件放在仓库根目录并推送到默认分支（本仓库用 `master`；工作流也支持 `main`）。
-3. 在 **Settings → Pages → Build and deployment** 将 **Source** 设为 **GitHub Actions**，然后运行或等待工作流。
-
-说明：
-
-- 工作流假设仓库根目录就是 `astro-blog`，不是外层工作区。
-- 工作流使用 Node 22、`npm ci`、`npm run build`、`actions/upload-pages-artifact` 和 `actions/deploy-pages`，权限只需 `contents: read`、`pages: write`、`id-token: write`。
-- 如果仓库不叫 `tune450.github.io`，站点会位于 `/<仓库名>/` 子路径，需要同时调整 `astro.config.ts` 中的 `site` 和 `base`（以及其他绝对路径配置）并重新验证；本项目尚未验证子路径部署，最省事的是使用同名仓库。
-- 以后绑定自定义域名时，再修改 `site` 并在 GitHub Pages 设置中配置域名与 DNS；这会产生域名费用。
-- 公开仓库的 GitHub Pages 通常免费，本项目没有后端、数据库或服务器租费；主要成本是你的写作与维护时间。
+- Cloudflare 的 Git 集成、生产分支和 `NODE_VERSION` 等设置在 Cloudflare Pages 项目里，不在仓库中；换账号或删除项目后需要重新创建项目并绑定仓库（本地的 `astro.config.ts` 不需要改）。
+- 工作流和文档都假设仓库根目录就是 Astro 项目根目录；GitHub Actions 使用 Node 22、`npm ci`、`npm run build`、`actions/upload-pages-artifact` 和 `actions/deploy-pages`，权限只需 `contents: read`、`pages: write`、`id-token: write`。
+- 当前使用平台提供的 `zyper.pages.dev`，无需购买域名，也没有后端、数据库或服务器租费；以后若购买自定义域名，需要在 Cloudflare Pages 添加域名、配置 DNS，并修改 `astro.config.ts` 的 `site`。
+- `zyper.pages.dev` 是 Cloudflare Pages 项目名决定的；若改名，需要连同域名、`site`、`SITE_URL` 和仓库里的品牌信息一并更新。
 
 ## 项目结构
 
@@ -159,8 +164,9 @@ tune450.github.io/
 ## 已验证与已知边界
 
 - `npm run build` 通过：Astro 类型检查与构建无错误；当前生成 12 个页面，搜索索引和 RSS 正常。
+- 正式主域为 `https://zyper.pages.dev`；构建产物里的 canonical、`og:url`、`og:image`、RSS 与 sitemap 均使用该域名。站内只有真实的 GitHub 账号 `tune450` 仍保留旧用户名。
 - 使用本机 Edge 无头浏览器实测桌面端、390px 手机视口、浅色与深色主题，页面无横向溢出。
-- 实测搜索“数学公式”返回《用 Markdown 写作》及对应章节；搜索筛选标签显示为中文。
+- 实测搜索“数学公式”返回《用 Markdown 写作》及对应章节，搜索“Zyper”返回《你好，世界》和关于页；搜索筛选标签显示为中文。
 - 构建日志可能提示 Astro 的 `markdown.remarkPlugins / rehypePlugins` 配置项已弃用，这是上游主题兼容提示，不影响产物。
 - 搜索为纯前端静态索引，修改文章后需要重新构建才会更新索引。
 - `LICENSE` 保留了上游主题的 Apache-2.0 许可；你可以在仓库中另外添加自己的文章版权声明。

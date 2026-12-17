@@ -1,4 +1,4 @@
-// 生成站点的品牌占位素材：头像、favicon、社交分享图。
+// 生成 Zyper 的品牌素材：头像、favicon、社交分享图。
 // 用法：npm run generate:assets
 // 生成后可以直接用同名文件替换为自己的图片，或改这里的 SVG 重新生成。
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -32,8 +32,8 @@ const avatarSvg = ({ withRounded = false } = {}) => `
     <circle cx="320" cy="320" r="214" stroke-width="2"/>
     <circle cx="320" cy="320" r="278" stroke-width="2"/>
   </g>
-  <text x="242" y="466" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="438" fill="#F8FAFC">t</text>
-  <circle cx="417" cy="414" r="30" fill="url(#dot)"/>
+  <text x="268" y="466" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="438" fill="#F8FAFC">Z</text>
+  <circle cx="454" cy="424" r="32" fill="url(#dot)"/>
 </svg>`
 
 const socialCardSvg = `
@@ -77,13 +77,13 @@ const socialCardSvg = `
   <g transform="translate(860 130)">
     <rect x="6" y="8" width="290" height="350" rx="60" fill="#020617" opacity=".45"/>
     <rect width="290" height="350" rx="60" fill="url(#badge)" stroke="#67E8F9" stroke-opacity=".35" stroke-width="1.5"/>
-    <text x="105" y="268" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="286" fill="#F8FAFC">t</text>
-    <circle cx="223" cy="235" r="21" fill="url(#dot)"/>
+    <text x="118" y="268" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="240" fill="#F8FAFC">Z</text>
+    <circle cx="230" cy="238" r="22" fill="url(#dot)"/>
   </g>
 
   <!-- 左侧文字 -->
   <text x="92" y="138" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="25" letter-spacing="6" fill="#67E8F9">PERSONAL SITE · BLOG</text>
-  <text x="84" y="312" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="138" letter-spacing="-2" fill="#F8FAFC">tune450</text>
+  <text x="84" y="304" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="156" letter-spacing="-2" fill="#F8FAFC">Zyper</text>
   <text x="92" y="392" font-family="'Microsoft YaHei','Noto Sans SC','Segoe UI',sans-serif" font-weight="400" font-size="40" fill="#CBD5E1">记录学习、项目与日常思考</text>
   <rect x="92" y="470" width="44" height="4" rx="2" fill="#22D3EE"/>
   <text x="154" y="480" font-family="'Cascadia Code','Consolas',monospace" font-size="25" letter-spacing="3" fill="#94A3B8">ASTRO · MARKDOWN · OPEN SOURCE</text>

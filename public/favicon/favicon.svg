@@ -20,6 +20,6 @@
     <circle cx="320" cy="320" r="214" stroke-width="2"/>
     <circle cx="320" cy="320" r="278" stroke-width="2"/>
   </g>
-  <text x="242" y="466" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="438" fill="#F8FAFC">t</text>
-  <circle cx="417" cy="414" r="30" fill="url(#dot)"/>
+  <text x="268" y="466" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="438" fill="#F8FAFC">Z</text>
+  <circle cx="454" cy="424" r="32" fill="url(#dot)"/>
 </svg>

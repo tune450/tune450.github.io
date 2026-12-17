@@ -24,9 +24,8 @@ import config from './src/site.config.ts'
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  // 没有购买自定义域名时，使用托管平台分配的地址。
-  // 部署到 Vercel / Cloudflare Pages 时，在构建环境里设置 SITE_URL 即可。
-  site: process.env.SITE_URL || 'https://tune450.github.io',
+  // 正式主域名；需要临时指向其它部署地址时，可在构建环境设置 SITE_URL 覆盖。
+  site: process.env.SITE_URL || 'https://zyper.pages.dev',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
   // base: '/astro-pure/',

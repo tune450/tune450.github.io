@@ -3,11 +3,11 @@ import type { Config, IntegrationUserConfig, ThemeUserConfig } from 'astro-pure/
 export const theme: ThemeUserConfig = {
   // [Basic]
   /** Title for your website. Will be used in metadata and as browser tab title. */
-  title: 'tune450',
+  title: 'Zyper',
   /** Will be used in index page & copyright declaration */
-  author: 'tune450',
+  author: 'Zyper',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: 'tune450 的个人主页与博客',
+  description: 'Zyper 的个人主页与博客',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.svg',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
@@ -27,7 +27,7 @@ export const theme: ThemeUserConfig = {
   /** Set a logo image to show in the homepage. */
   logo: {
     src: '/src/assets/avatar.png',
-    alt: 'tune450 的头像'
+    alt: 'Zyper 的头像'
   },
 
   titleDelimiter: '•',
