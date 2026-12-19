@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Zyper CMS — Sveltia CMS configuration
+# Docs: https://sveltiacms.app/en/docs/
+#
+# Authentication uses Sveltia's official access-token method for GitHub:
+# visitors must sign in with a fine-grained personal access token before
+# anything can be read or edited. No token is stored in this file.
+# See the "Edit in the browser" section of README.md before changing
+# `auth_methods` or adding `base_url`.
+
+backend:
+  name: github
+  repo: tune450/tune450.github.io
+  branch: master
+  auth_methods: [token]
+
+site_url: https://zyper.pages.dev
+display_url: https://zyper.pages.dev
+app_title: Zyper CMS
+logo:
+  src: /favicon/android-chrome-192x192.png
+  show_in_header: true
+
+# Uploads go to public/images/ and are inserted into Markdown as
+# ![alt](/images/file-name.png), which is also how existing posts work.
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: Write in Markdown; saving commits to master and publishes the blog.
+    folder: src/content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    preview_path: /blog/{{slug}}
+    sortable_fields: [publishDate, updatedDate, title, slug]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: Used as the page title. Keep it concise; the limit is 60 characters.
+        minlength: 1
+        maxlength: 60
+
+      - name: description
+        label: Description
+        widget: text
+        hint: Summary shown on post cards and in search results. Limit is 160 characters.
+        minlength: 1
+        maxlength: 160
+
+      - name: publishDate
+        label: Publish date
+        widget: datetime
+        type: date
+        required: true
+        hint: Controls the post date, ordering and archive year.
+
+      - name: updatedDate
+        label: Last updated
+        widget: datetime
+        type: date
+        required: false
+        hint: Optional. Fill this in when you make a significant revision.
+
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        default: []
+        hint: Add one tag per item. Each tag gets its own page automatically.
+
+      - name: draft
+        label: Draft
+        widget: boolean
+        required: false
+        default: false
+        hint: Enable to keep the post out of the public blog while it is a work in progress.
+
+      - name: pin
+        label: Pin post
+        widget: boolean
+        required: false
+        default: false
+        hint: Enable to feature the post in the blog's pinned section.
+
+      - name: body
+        label: Content
+        widget: richtext
+        comment: Rich-text mode is handy for prose. Raw Markdown is the default because it is the safest choice for math ($...$, $$...$$), tables and code.
+        modes: [raw, rich_text]
+        editor_components: [code-block, image, table, hr]

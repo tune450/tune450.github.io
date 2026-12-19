@@ -24,7 +24,8 @@ These screenshots were captured from the actual production build. (Dark mode was
 - RSS, sitemap, robots.txt and an Open Graph social card
 - English interface throughout: navigation, buttons, theme messages, footer, search UI, filters and accessibility labels (HTML `lang="en"`)
 - Footer with a green-dot motto — “云散月明谁点缀，天容海色本澄清” — and GitHub, Email and RSS links (the email is `taozijun@sjtu.edu.cn`)
-- No comments, activity feed, photo gallery or admin panel; no server or database required
+- Browser-based editing at `/admin` with Sveltia CMS: create, edit and delete posts and upload images from any device
+- No comments, activity feed, photo gallery, own server or database required (the admin page is a static client that talks directly to GitHub)
 
 ## Run locally
 
@@ -89,6 +90,40 @@ Notes:
 - Put images in `public/images/` and reference them as `![Alt text](/images/file-name.png)`.
 
 Two English sample posts are included: `src/content/blog/hello-world.md` and `src/content/blog/writing-with-markdown.md`. Edit or remove them freely.
+
+## Edit in the browser (Sveltia CMS)
+
+The admin page is available at <https://zyper.pages.dev/admin>; the backup address is <https://tune450.github.io/admin>. It is a static page powered by [Sveltia CMS](https://sveltiacms.app/) and commits directly to the `master` branch on GitHub. A save is therefore also a publish: GitHub Actions rebuilds both sites.
+
+### One-time sign-in
+
+The CMS uses Sveltia's official **access-token method**, restricted to token sign-in. No OAuth server, client secret or fine-grained token is stored in this repository.
+
+1. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) for your GitHub account. Choose an expiry that suits you. Under **Repository access**, select only `tune450.github.io`.
+2. Under **Repository permissions**, give **Contents: Read and write**. Metadata is included automatically. If you later enable the editorial workflow in `public/admin/config.yml`, also give **Pull requests: Read and write**.
+3. Generate the token and copy it while it is shown.
+4. Open <https://zyper.pages.dev/admin>, choose **Sign in with Token** (使用访问令牌登录 in a Chinese browser), and paste the token. Enter `tune450.github.io` (or `tune450/tune450.github.io`) as the repository if Sveltia asks for it.
+
+The token is kept in the browser's local storage for the admin origin. Sign out or clear site data when using a shared computer. Never commit a token, paste one into an issue, or send it in a screenshot. A classic token with the `repo` scope also works, but grants broader access than the CMS needs.
+
+### What you can manage
+
+| Task | How |
+| --- | --- |
+| Write a post | **Blog posts → New Blog post**. Title, description, publish date and body are required; cover tags, draft and pin settings as needed. |
+| Edit an existing post | Open **Blog posts**, select an entry, change it and save. Each save records a commit and triggers a rebuild. |
+| Delete a post | Use the entry's delete action in the CMS (or remove the file in Git). The old version remains in Git history if you need to restore it. |
+| Upload an image | In the Markdown editor use the image button, or open **Media**. New files are committed under `public/images/` and inserted as `![description](/images/file-name.png)`. |
+
+The body opens in **raw Markdown mode** by default; the toolbar can switch to rich-text mode. Raw mode is recommended for math (`$...$`, `$$...$$`), carefully written tables and advanced Markdown, because formatting is under your direct control. Do not type the post title as an H1 again at the top of the body. Use extensionless internal links such as `/blog/writing-with-markdown`.
+
+`updatedDate`, `draft: true` and `pin: true` are optional. A draft remains in the public Git repository and is only hidden from the generated site; it is not private storage. Removing Markdown that references an image does not delete the file under `public/images/`; delete unused uploads separately in **Media**, taking care not to remove the site's brand assets (Z. avatar/favicons, social card and SJTU emblem). The CMS does not expose `heroImage` or `language`; add those front-matter fields manually if needed.
+
+Direct browser editing and local Git edits both target `master`. Do not edit the same entry in two places at once; refresh the CMS and pull locally before continuing, or one set of changes may be rejected or overwritten.
+
+### Optional: switch to “Sign in with GitHub”
+
+Token sign-in works without any backend and is the officially recommended route for a single owner or technical editor. To offer a GitHub OAuth button to non-technical editors, deploy the open-source [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) to your Cloudflare account, register a GitHub App with its callback URL and Contents read/write access, install the app on `tune450.github.io`, and set the worker's `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `ALLOWED_DOMAINS` (`zyper.pages.dev,tune450.github.io`) secrets. Then add `base_url: https://your-worker.workers.dev` under `backend` and either remove `auth_methods: [token]` or list both `oauth` and `token`. Those GitHub App credentials are account-level secrets and must not be committed. The newer Sveltia CMS Additions worker is another option if you need roles or non-GitHub sign-in.
 
 ## Make it yours
 
@@ -169,6 +204,7 @@ tune450.github.io/
 │  ├─ site.config.ts         Site identity and feature switches
 │  └─ content.config.ts      Post frontmatter validation
 ├─ public/                   Favicons, social card, static images
+│  └─ admin/                 Sveltia CMS page and config (noindex)
 ├─ docs/screenshots/         README previews (English build)
 ├─ scripts/                  Brand asset generation and repo helpers
 ├─ astro.config.ts           URL, fonts, Markdown, theme integrations
@@ -178,7 +214,8 @@ tune450.github.io/
 
 ## Verified behavior and known boundaries
 
-- `npm run build` passes its Astro type checks and produces 12 pages, including the Pagefind index, RSS and sitemap.
+- `npm run build` passes its Astro type checks and produces 12 pages plus the static `/admin` entry, including the Pagefind index, RSS and sitemap.
+- The Sveltia admin was loaded from the production build at `/admin` and exercised with a token that has access to `tune450/tune450.github.io`: sign-in succeeded, both existing posts appeared in the **Blog posts** collection, and opening **Writing with Markdown** restored its title, description, publish date, tags, draft/pin switches and raw Markdown body, including the math and code sample. No page exceptions or denied asset requests occurred. No test commit was saved from the CMS, so as not to leave test content in the publishing history.
 - Production URLs in the generated HTML/RSS/sitemap use `https://zyper.pages.dev` for canonical, `og:url` and `og:image`. Only the real GitHub account name `tune450` keeps the old handle.
 - Verified in a headless Edge browser at desktop widths and a 390px mobile viewport, in light and dark themes, with no horizontal overflow and no page script exceptions.
 - Verified the homepage Education card at 1440px and 390px in both themes: the English SJTU entry is readable, links to `https://www.sjtu.edu.cn/`, and the 512px emblem loads with no broken images.
