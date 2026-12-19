@@ -216,6 +216,7 @@ tune450.github.io/
 
 - `npm run build` passes its Astro type checks and produces 12 pages plus the static `/admin` entry, including the Pagefind index, RSS and sitemap.
 - The Sveltia admin was loaded from the production build at `/admin` and exercised with a token that has access to `tune450/tune450.github.io`: sign-in succeeded, both existing posts appeared in the **Blog posts** collection, and opening **Writing with Markdown** restored its title, description, publish date, tags, draft/pin switches and raw Markdown body, including the math and code sample. No page exceptions or denied asset requests occurred. No test commit was saved from the CMS, so as not to leave test content in the publishing history.
+- After publishing, `/admin/` is live on both <https://zyper.pages.dev/admin/> and the GitHub Pages mirror (the extensionless `/admin` redirects there). The deployed HTML/configuration match the source, and token sign-in on the primary site listed both posts without script or CORS errors.
 - Production URLs in the generated HTML/RSS/sitemap use `https://zyper.pages.dev` for canonical, `og:url` and `og:image`. Only the real GitHub account name `tune450` keeps the old handle.
 - Verified in a headless Edge browser at desktop widths and a 390px mobile viewport, in light and dark themes, with no horizontal overflow and no page script exceptions.
 - Verified the homepage Education card at 1440px and 390px in both themes: the English SJTU entry is readable, links to `https://www.sjtu.edu.cn/`, and the 512px emblem loads with no broken images.
